@@ -1,425 +1,527 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-color="purple">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baikani Manirudh | Portfolio</title>
-    <meta name="description" content="Baikani Manirudh - Frontend Developer & UI/UX Specialist Portfolio">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Premium Fonts: Outfit for Display & Headings, Inter for legible Body copy -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manirudh — Frontend Developer</title>
+
+    <!-- Fonts: Clash Display (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700,800&display=swap" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="loader" class="loader-container">
+
+    <!-- ─── LOADING SCREEN ─── -->
+    <div class="loader-container" id="loader" aria-hidden="true">
         <div class="loader-ring"></div>
-        <div class="loader-text">INITIALIZING...</div>
+        <span class="loader-text">LOADING</span>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+    <!-- ─── CUSTOM CURSOR ─── -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
 
-    <!-- Background Elements -->
-    <canvas id="particles-bg"></canvas>
-    <div class="gradient-blobs">
+    <!-- ─── BACKGROUND LAYERS ─── -->
+    <canvas id="particles-bg" aria-hidden="true"></canvas>
+    <div class="gradient-blobs" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
 
-    <!-- Floating Navbar -->
-    <header class="navbar">
+    <!-- ════════════════════════════════════
+         NAVBAR
+    ════════════════════════════════════ -->
+    <nav class="navbar glass" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <a href="#home" class="logo">BM<span class="glow-dot">.</span></a>
-            
-            <nav class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </nav>
+            <a href="#home" class="logo">mani<span class="glow-dot">.</span></a>
+
+            <ul class="nav-links" role="list">
+                <li><a href="#home"     class="nav-link active">Home</a></li>
+                <li><a href="#about"    class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills"   class="nav-link">Skills</a></li>
+                <li><a href="#contact"  class="nav-link">Contact</a></li>
+            </ul>
 
             <div class="nav-controls">
-                <button class="mobile-menu-btn" aria-label="Menu">
-                    <div class="hamburger"></div>
+                <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+                <button class="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span class="hamburger"></span>
                 </button>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <nav class="mobile-nav-links">
-            <a href="#home" class="mobile-link">Home</a>
-            <a href="#about" class="mobile-link">About</a>
-            <a href="#projects" class="mobile-link">Projects</a>
-            <a href="#skills" class="mobile-link">Skills</a>
-            <a href="#contact" class="mobile-link">Contact</a>
-        </nav>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <ul class="mobile-nav-links" role="list">
+            <li><a href="#home"     class="mobile-link">Home</a></li>
+            <li><a href="#about"    class="mobile-link">About</a></li>
+            <li><a href="#projects" class="mobile-link">Projects</a></li>
+            <li><a href="#skills"   class="mobile-link">Skills</a></li>
+            <li><a href="#contact"  class="mobile-link">Contact</a></li>
+        </ul>
     </div>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero section">
-            <div class="hero-slash"></div>
-            <div class="hero-slash-line"></div>
-            <div class="hero-container">
-                <div class="hero-content reveal fade-right">
-                    <!-- Glowing Emerald Availability Badge -->
-                    <div class="availability-badge">
-                        <span class="status-dot"></span>
-                        <span>Available for select projects</span>
-                    </div>
-                    <p class="greeting">Hello, world! I am</p>
-                    <h1 class="glitch">Baikani Manirudh</h1>
-                    
-                    <!-- Amber Role Line with Decorative Bar -->
-                    <div class="role-line-container">
-                        <span class="role-text">Full Stack Developer</span>
-                        <div class="decorative-bar"></div>
-                    </div>
-                    
-                    <p class="tagline">Crafting modern digital products through clean code, structured logic, and premium interfaces.</p>
-                    
-                    <div class="hero-cta">
-                        <a href="#contact" class="btn btn-primary glow-btn">
-                            <span>Get in Touch</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="#projects" class="btn btn-secondary">
-                            <span>Explore Work</span>
-                        </a>
-                    </div>
+    <!-- ════════════════════════════════════
+         HERO SECTION
+    ════════════════════════════════════ -->
+    <section id="home" class="section hero">
+        <div class="hero-slash" aria-hidden="true"></div>
+        <div class="hero-slash-accent" aria-hidden="true"></div>
 
-                    <div class="hero-social">
-                        <a href="https://github.com/manirudhbaikani78-source" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/baikani-manirudh-8382a7327/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" target="_blank" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" target="_blank" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    </div>
+        <div class="hero-container">
+            <!-- LEFT: Text content -->
+            <div class="hero-content">
+                <div class="availability-badge" role="status" aria-label="Currently available for work">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Available for work
                 </div>
 
-                <div class="hero-image-wrapper reveal fade-left">
-                    <div class="profile-card">
-                        <div class="profile-border-glow"></div>
-                        <div class="profile-card-inner">
-                            <img src="image/profile 1.jpeg" alt="Baikani Manirudh" class="profile-img">
+                <p class="greeting">Hey there, I'm</p>
+                <h1 class="glitch">B. Manirudh<span class="accent">.</span></h1>
+
+                <div class="role-line-container">
+                    <span class="role-text">
+                        <span class="typing-text" aria-live="polite"></span><span class="cursor" aria-hidden="true">|</span>
+                    </span>
+                    <span class="decorative-bar" aria-hidden="true"></span>
+                </div>
+
+                <p class="tagline">
+                    I craft pixel-perfect interfaces and lightning-fast web experiences.
+                    Turning bold ideas into clean, accessible, production-ready code.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary glow-btn">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i> View Work
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Get in Touch
+                    </a>
+                </div>
+
+                <div class="hero-social" aria-label="Social media links">
+                    <a href="#" class="social-icon" aria-label="GitHub profile">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn profile">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Twitter/X profile">
+                        <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="CodePen profile">
+                        <i class="fab fa-codepen" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Profile image -->
+            <div class="hero-image-wrapper">
+                <div class="profile-card">
+                    <div class="profile-card-inner">
+                        <img src="image/profile 1.jpeg" alt="Manirudh — Frontend Developer" class="profile-img" />
+                    </div>
+                    <div class="profile-border-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="scroll-indicator" aria-label="Scroll down">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span style="font-size:0.7rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase">Scroll</span>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         ABOUT SECTION
+    ════════════════════════════════════ -->
+    <section id="about" class="section">
+        <h2 class="section-title reveal">About <span class="accent">Me</span></h2>
+
+        <div class="about-container">
+            <div class="about-image reveal">
+                <img src="image/profile 1.jpeg" alt="Manirudh working" loading="lazy" />
+            </div>
+
+            <div class="about-text reveal">
+                <p class="bio">
+                    I'm a frontend developer passionate about building interfaces that feel as good as they look.
+                    I focus on performance, accessibility, and a design instinct sharpened by hands-on practice.
+                </p>
+
+                <div class="about-info-grid">
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-user-graduate about-info-icon" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Education</span>
+                            <span class="about-info-value">B.Tech — Computer Science</span>
+                        </div>
+                    </div>
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-map-marker-alt about-info-icon" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Location</span>
+                            <span class="about-info-value">Hyderabad, India</span>
+                        </div>
+                    </div>
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-briefcase about-info-icon" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Role</span>
+                            <span class="about-info-value">Frontend Developer</span>
+                        </div>
+                    </div>
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-language about-info-icon" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Languages</span>
+                            <span class="about-info-value">English, Telugu, Hindi</span>
+                        </div>
+                    </div>
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-heart about-info-icon" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Interests</span>
+                            <span class="about-info-value">UI Design, Open Source, Music</span>
+                        </div>
+                    </div>
+                    <div class="about-info-item glass-card">
+                        <i class="fas fa-circle about-info-icon status-available" aria-hidden="true"></i>
+                        <div>
+                            <span class="about-info-label">Status</span>
+                            <span class="about-info-value">Open to Opportunities</span>
                         </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="scroll-indicator">
-                <div class="mouse">
-                    <div class="wheel"></div>
-                </div>
-            </div>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="about section">
-            <h2 class="section-title reveal fade-up">About <span class="accent">Me</span></h2>
-            
-            <div class="about-container">
-                <div class="about-image reveal fade-right">
-                    <img src="image/profile 1.jpeg" alt="Profile">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <h3>B.Tech — Computer Science</h3>
+                        <p>Focused on web technologies, algorithms, and UI/UX fundamentals. 2022 – Present.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <h3>Freelance Frontend Dev</h3>
+                        <p>Delivering responsive, accessible websites for clients across multiple industries. 2023 – Present.</p>
+                    </div>
                 </div>
-                
-                <div class="about-content reveal fade-left">
-                    <p class="bio">
-                        I am a passionate software developer dedicated to building high-performance, aesthetically pleasing digital solutions. My approach blends cutting-edge web technologies with a keen eye for minimalist, glassmorphism-inspired design.
+
+                <div class="badges">
+                    <span class="badge glass"><i class="fas fa-check-circle" aria-hidden="true"></i> Responsive Design</span>
+                    <span class="badge glass"><i class="fas fa-check-circle" aria-hidden="true"></i> Clean Code</span>
+                    <span class="badge glass"><i class="fas fa-check-circle" aria-hidden="true"></i> Accessibility</span>
+                    <span class="badge glass"><i class="fas fa-check-circle" aria-hidden="true"></i> Performance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         PROJECTS SECTION
+    ════════════════════════════════════ -->
+    <section id="projects" class="section">
+        <h2 class="section-title reveal">Selected <span class="accent">Work</span></h2>
+
+        <div class="projects-grid">
+
+            <!-- Project 1 -->
+            <article class="project-card reveal" aria-label="Project: E-Commerce Dashboard">
+                <div class="project-window-header" aria-hidden="true">
+                    <div class="window-dots">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                    </div>
+                    <span class="project-window-title">ecommerce-dashboard</span>
+                </div>
+                <div class="project-visual">
+                    <div class="project-visual-inner">
+                        <i class="fas fa-chart-line project-illustration-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>E-Commerce Dashboard</h3>
+                    <p>A full-featured analytics dashboard with real-time charts, inventory management, and a custom design system built from scratch.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Chart.js</span>
+                        <span class="project-tag">Tailwind</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
+                        <a href="#" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> Source</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card reveal" aria-label="Project: Portfolio CMS">
+                <div class="project-window-header" aria-hidden="true">
+                    <div class="window-dots">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                    </div>
+                    <span class="project-window-title">portfolio-cms</span>
+                </div>
+                <div class="project-visual">
+                    <div class="project-visual-inner">
+                        <i class="fas fa-palette project-illustration-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Portfolio CMS</h3>
+                    <p>A headless CMS-driven portfolio with markdown support, dynamic routing, and a blazing-fast static-site generation pipeline.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Next.js</span>
+                        <span class="project-tag">Sanity</span>
+                        <span class="project-tag">GSAP</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
+                        <a href="#" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> Source</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card reveal" aria-label="Project: Weather App">
+                <div class="project-window-header" aria-hidden="true">
+                    <div class="window-dots">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                    </div>
+                    <span class="project-window-title">weather-viz</span>
+                </div>
+                <div class="project-visual">
+                    <div class="project-visual-inner">
+                        <i class="fas fa-cloud-sun project-illustration-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Weather Visualiser</h3>
+                    <p>Geolocation-powered weather app with animated SVG backgrounds that adapt to current conditions and a 7-day forecast view.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">OpenWeather API</span>
+                        <span class="project-tag">CSS Animations</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
+                        <a href="#" class="project-link"><i class="fab fa-github" aria-hidden="true"></i> Source</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SKILLS SECTION
+    ════════════════════════════════════ -->
+    <section id="skills" class="section">
+        <h2 class="section-title reveal">Tech <span class="accent">Stack</span></h2>
+
+        <div class="skills-container-grid">
+
+            <!-- Core -->
+            <div class="skills-category-col glass-card reveal">
+                <h3 class="category-title">
+                    <i class="fas fa-code" aria-hidden="true"></i> Core
+                </h3>
+                <ul class="skills-list" role="list">
+                    <li class="skill-item" data-progress="95">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML5 / CSS3</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5/CSS3 proficiency 95%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="90">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript (ES2024+)</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript proficiency 90%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="85">
+                        <div class="skill-header">
+                            <span class="skill-name">TypeScript</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="TypeScript proficiency 85%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Frameworks -->
+            <div class="skills-category-col glass-card reveal">
+                <h3 class="category-title">
+                    <i class="fab fa-react" aria-hidden="true"></i> Frameworks
+                </h3>
+                <ul class="skills-list" role="list">
+                    <li class="skill-item" data-progress="88">
+                        <div class="skill-header">
+                            <span class="skill-name">React / Next.js</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="React/Next.js proficiency 88%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="80">
+                        <div class="skill-header">
+                            <span class="skill-name">Tailwind CSS</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Tailwind CSS proficiency 80%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="75">
+                        <div class="skill-header">
+                            <span class="skill-name">Sass / SCSS</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Sass proficiency 75%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Backend & DB -->
+            <div class="skills-category-col glass-card reveal">
+                <h3 class="category-title">
+                    <i class="fas fa-database" aria-hidden="true"></i> Backend &amp; DB
+                </h3>
+                <ul class="skills-list" role="list">
+                    <li class="skill-item" data-progress="72">
+                        <div class="skill-header">
+                            <span class="skill-name">Node.js / Express</span>
+                            <span class="skill-percent">72%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Node.js proficiency 72%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="68">
+                        <div class="skill-header">
+                            <span class="skill-name">MongoDB</span>
+                            <span class="skill-percent">68%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="MongoDB proficiency 68%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                    <li class="skill-item" data-progress="65">
+                        <div class="skill-header">
+                            <span class="skill-name">Git / GitHub</span>
+                            <span class="skill-percent">65%</span>
+                        </div>
+                        <div class="skill-bar-bg" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Git proficiency 65%">
+                            <div class="skill-bar-fill"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         CONTACT SECTION
+    ════════════════════════════════════ -->
+    <section id="contact" class="section">
+        <h2 class="section-title reveal">Let's <span class="accent">Connect</span></h2>
+
+        <div class="contact-container">
+            <div class="contact-info glass-card reveal">
+                <h3>Start a conversation</h3>
+                <p>Open to freelance projects, full-time roles, and interesting collaborations. Drop me a line — I usually reply within 24 hours.</p>
+
+                <div class="contact-links">
+                    <a href="mailto:manirudh@email.com" class="contact-link">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        manirudh@email.com
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        linkedin.com/in/manirudh
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                        github.com/manirudh
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-container glass-card reveal">
+                <form class="form" id="contact-form" novalidate aria-label="Contact form">
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required aria-required="true" />
+                        <label for="name">Your name</label>
+                        <span class="error-msg" role="alert">Please enter your name.</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required aria-required="true" />
+                        <label for="email">Email address</label>
+                        <span class="error-msg" role="alert">Please enter a valid email.</span>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" name="message" rows="4" placeholder=" " required aria-required="true"></textarea>
+                        <label for="message">Your message</label>
+                        <span class="error-msg" role="alert">Please enter your message.</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary glow-btn submit-btn">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+                    </button>
+                    <p class="form-success" aria-live="polite" role="status">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> Message sent! I'll be in touch soon.
                     </p>
-                    
-                    <!-- Modernized Experience Timeline -->
-                    <div class="timeline">
-                        <div class="timeline-item reveal fade-up">
-                            <div class="timeline-dot"></div>
-                            <h3>Web Development Internship</h3>
-                            <p>Designed and built professional portfolio websites, high-conversion landing pages, and responsive page layouts, ensuring high quality, cross-device usability, and clean, semantic code.</p>
-                        </div>
-                    </div>
-
-                    <div class="badges">
-                        <span class="badge glass-card"><i class="fas fa-code"></i> Developer</span>
-                        <span class="badge glass-card"><i class="fas fa-paint-brush"></i> Designer</span>
-                        <span class="badge glass-card"><i class="fas fa-rocket"></i> Layout Specialist</span>
-                    </div>
-                </div>
+                </form>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects section">
-            <h2 class="section-title reveal fade-up">Featured <span class="accent">Projects</span></h2>
-            
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card reveal fade-up">
-                    <div class="project-window-header">
-                        <div class="window-dots">
-                            <span class="window-dot red"></span>
-                            <span class="window-dot yellow"></span>
-                            <span class="window-dot green"></span>
-                        </div>
-                        <div class="project-window-title">personal-portfolio</div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-visual-inner">
-                            <i class="fas fa-id-card project-illustration-icon"></i>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Professional Portfolio Website</h3>
-                        <p>A premium, interactive personal portfolio website featuring dark/light mode toggles, custom color themes, smooth CSS micro-animations, and responsive layouts.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
-                            <span class="project-tag">JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/manirudhbaikani78-source" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> Source
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card reveal fade-up" style="transition-delay: 0.1s;">
-                    <div class="project-window-header">
-                        <div class="window-dots">
-                            <span class="window-dot red"></span>
-                            <span class="window-dot yellow"></span>
-                            <span class="window-dot green"></span>
-                        </div>
-                        <div class="project-window-title">conversion-landing-page</div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-visual-inner">
-                            <i class="fas fa-rocket project-illustration-icon"></i>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>High-Conversion Landing Page</h3>
-                        <p>A modern, responsive landing page template featuring clean layout flows, optimized asset loading, sleek CSS grid elements, and interactive calls to action.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Responsive UI</span>
-                            <span class="project-tag">CSS Grid</span>
-                            <span class="project-tag">UX Design</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/manirudhbaikani78-source" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> Source
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card reveal fade-up" style="transition-delay: 0.2s;">
-                    <div class="project-window-header">
-                        <div class="window-dots">
-                            <span class="window-dot red"></span>
-                            <span class="window-dot yellow"></span>
-                            <span class="window-dot green"></span>
-                        </div>
-                        <div class="project-window-title">grid-flexbox-layouts</div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-visual-inner">
-                            <i class="fas fa-th-large project-illustration-icon"></i>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Responsive UI Layout Templates</h3>
-                        <p>A collection of flexible, reusable dashboard layouts and layout components built using CSS Grid and Flexbox for seamless cross-device compatibility.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">CSS Flexbox</span>
-                            <span class="project-tag">CSS Grid</span>
-                            <span class="project-tag">Responsive</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/manirudhbaikani78-source" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> Source
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="skills section">
-            <h2 class="section-title reveal fade-up">My <span class="accent">Expertise</span></h2>
-            
-            <div class="skills-container-grid">
-                <!-- Category 1 -->
-                <div class="skills-category-col reveal fade-up">
-                    <h3 class="category-title"><i class="fas fa-code"></i> Frontend Core</h3>
-                    <div class="skills-list">
-                        <div class="skill-item glass-card" data-progress="95">
-                            <span class="skill-name">HTML5</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="90">
-                            <span class="skill-name">CSS3</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="85">
-                            <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 2 -->
-                <div class="skills-category-col reveal fade-up" style="transition-delay: 0.1s;">
-                    <h3 class="category-title"><i class="fas fa-layer-group"></i> Frameworks</h3>
-                    <div class="skills-list">
-                        <div class="skill-item glass-card" data-progress="75">
-                            <span class="skill-name">React.js</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="80">
-                            <span class="skill-name">Vite</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="70">
-                            <span class="skill-name">TailwindCSS</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 3 -->
-                <div class="skills-category-col reveal fade-up" style="transition-delay: 0.2s;">
-                    <h3 class="category-title"><i class="fas fa-crop-alt"></i> UI & Design</h3>
-                    <div class="skills-list">
-                        <div class="skill-item glass-card" data-progress="95">
-                            <span class="skill-name">Responsive Design</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="90">
-                            <span class="skill-name">CSS Grid / Flexbox</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="85">
-                            <span class="skill-name">UI Prototyping</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 4 -->
-                <div class="skills-category-col reveal fade-up" style="transition-delay: 0.3s;">
-                    <h3 class="category-title"><i class="fas fa-tools"></i> Tools & Dev</h3>
-                    <div class="skills-list">
-                        <div class="skill-item glass-card" data-progress="85">
-                            <span class="skill-name">Git & GitHub</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="90">
-                            <span class="skill-name">Chrome DevTools</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                        <div class="skill-item glass-card" data-progress="95">
-                            <span class="skill-name">VS Code</span>
-                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%;"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact section">
-            <h2 class="section-title reveal fade-up">Get In <span class="accent">Touch</span></h2>
-            
-            <div class="contact-container">
-                <div class="contact-info glass-card reveal fade-right">
-                    <h3>Let's work together</h3>
-                    <p>Open for opportunities, collaborations, and discussions about your next project or role.</p>
-                    
-                    <div class="contact-links">
-                        <a href="mailto:manirudhbaikani78@gamil.com" class="contact-link">
-                            <i class="fas fa-envelope"></i> manirudhbaikani78@gamil.com
-                        </a>
-                        <a href="https://github.com/manirudhbaikani78-source" target="_blank" class="contact-link">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/baikani-manirudh-8382a7327/" target="_blank" class="contact-link">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                        <a href="#" target="_blank" class="contact-link">
-                            <i class="fab fa-twitter"></i> Twitter / X
-                        </a>
-                        <a href="#" target="_blank" class="contact-link">
-                            <i class="fab fa-instagram"></i> Instagram
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contact-form-container glass-card reveal fade-left">
-                    <form id="contact-form" class="form" novalidate>
-                        <div class="input-group">
-                            <input type="text" id="name" name="name" required placeholder=" " autocomplete="off">
-                            <label for="name">Your Name</label>
-                            <span class="error-msg">Please provide your name.</span>
-                        </div>
-                        
-                        <div class="input-group">
-                            <input type="email" id="email" name="email" required placeholder=" " autocomplete="off">
-                            <label for="email">Email Address</label>
-                            <span class="error-msg">Please provide a valid email address.</span>
-                        </div>
-                        
-                        <div class="input-group">
-                            <textarea id="message" name="message" required placeholder=" " rows="5"></textarea>
-                            <label for="message">Your Message</label>
-                            <span class="error-msg">Your message cannot be empty.</span>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary submit-btn glow-btn">
-                            <span class="btn-text">Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                        
-                        <div class="form-success">
-                            <i class="fas fa-check-circle"></i>
-                            <p>Your message has been sent successfully.</p>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
+    <!-- ════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════ -->
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; <span id="year"></span> Baikani Manirudh. All rights reserved.</p>
+        <div class="footer-inner">
+            <a href="#home" class="logo footer-logo">mani<span class="glow-dot">.</span></a>
+            <p class="footer-copy">© <span id="year"></span> B. Manirudh — Built with care &amp; caffeine.</p>
             <div class="footer-social">
-                <a href="https://github.com/manirudhbaikani78-source" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/baikani-manirudh-8382a7327/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="#" class="social-icon" aria-label="X/Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
-    <button id="back-to-top" class="btn btn-primary glow-btn" aria-label="Back to Top">
-        <i class="fas fa-chevron-up"></i>
+    <!-- Back to top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="script.js"></script>

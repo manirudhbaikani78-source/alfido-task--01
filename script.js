@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     const html = document.documentElement;
     html.setAttribute('data-theme', 'dark');
-    html.setAttribute('data-color', 'emerald');
+    html.setAttribute('data-color', 'royal-blue');
 
     // =========================================
     // 4. MOBILE MENU & FLOATING NAVBAR SCROLL STATE
@@ -281,8 +281,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let particlesArray = [];
     
     const particleColors = [
-        'rgba(0, 214, 143, 0.25)',  // Emerald Green
-        'rgba(245, 166, 35, 0.15)'   // Warm Amber
+        'rgba(255, 102, 204, 0.22)',  // Light Magenta
+        'rgba(65,  105, 225, 0.18)',  // Royal Blue
+        'rgba(255, 102, 204, 0.10)',  // Soft Magenta
     ];
 
     canvas.width = window.innerWidth;
